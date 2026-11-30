@@ -43,13 +43,26 @@
         .video-description { text-align: center; font-size: 0.9rem; color: #ccc; line-height: 1.5; padding: 0 5px; }
 
         .social-container { display: flex; justify-content: space-between; gap: 10px; width: 100%; margin-top: 10px; }
-        .social-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--card-bg); border: 1px solid var(--card-border); padding: 12px 5px; border-radius: 12px; text-decoration: none; color: var(--text-color); transition: all 0.3s ease; backdrop-filter: blur(10px); }
-        .social-btn i { font-size: 1.4rem; margin-bottom: 5px; color: #aaa; transition: color 0.3s; }
-        .social-btn span { font-size: 0.7rem; font-weight: 600; color: #888; }
-        .social-btn:hover { background-color: var(--card-hover); border-color: #444; transform: translateY(-3px); }
-        .social-btn.instagram:hover { border-color: #E1306C; } .social-btn.instagram:hover i { color: #E1306C; }
-        .social-btn.facebook:hover { border-color: #1877F2; } .social-btn.facebook:hover i { color: #1877F2; }
-        .social-btn.tiktok:hover { border-color: #fff; } .social-btn.tiktok:hover i { color: #fff; }
+        .social-btn {
+            --social-color: #ffffff;
+            --social-glow: rgba(255, 255, 255, 0.38);
+            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(25, 25, 25, 0.94), rgba(10, 10, 10, 0.94));
+            border: 1px solid var(--social-color); padding: 12px 5px; border-radius: 12px;
+            text-decoration: none; color: var(--text-color); transition: background-color 0.3s ease, border-color 0.3s ease;
+            backdrop-filter: blur(10px); animation: float 3s ease-in-out infinite, social-pulse 2s infinite;
+        }
+        .social-btn i { font-size: 1.4rem; margin-bottom: 5px; color: var(--social-color); transition: color 0.3s; }
+        .social-btn span { font-size: 0.7rem; font-weight: 600; color: #bdbdbd; }
+        .social-btn:hover { background: var(--card-hover); border-color: var(--social-color); }
+        .social-btn.instagram { --social-color: #E1306C; --social-glow: rgba(225, 48, 108, 0.42); animation-delay: 0s, 0s; }
+        .social-btn.facebook { --social-color: #1877F2; --social-glow: rgba(24, 119, 242, 0.42); animation-delay: 0.2s, 0.2s; }
+        .social-btn.tiktok { --social-color: #ffffff; --social-glow: rgba(255, 255, 255, 0.36); animation-delay: 0.4s, 0.4s; }
+        @keyframes social-pulse {
+            0% { box-shadow: 0 0 0 0 var(--social-glow); }
+            70% { box-shadow: 0 0 0 12px rgba(0, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+        }
 
         .footer { margin-top: auto; text-align: center; font-size: 0.65rem; color: #333; padding-top: 20px; }
         .footer a { color: #555; text-decoration: none; cursor: pointer; transition: color 0.3s; }
@@ -154,17 +167,17 @@
                 <i class="fa-solid fa-chevron-right link-arrow"></i>
             </a>
 
-            <!-- 2. AGENDAR -->
-            <div class="link-card" onclick="abrirModalCliente()">
-                <i class="fa-solid fa-calendar-check link-icon"></i>
-                <div class="link-text">Agendar Horário<span>Escolha o melhor dia e hora</span></div>
-                <i class="fa-solid fa-chevron-right link-arrow"></i>
-            </div>
-
-            <!-- 3. ORÇAMENTO -->
+            <!-- 2. ORÇAMENTO -->
             <div class="link-card" onclick="abrirModal('modalOrcamento')" style="border-color: var(--accent-red);">
                 <i class="fa-solid fa-file-invoice-dollar link-icon" style="color: var(--accent-red);"></i>
                 <div class="link-text">Solicitar Orçamento<span>Envie fotos e receba um PDF</span></div>
+                <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </div>
+
+            <!-- 3. AGENDAR -->
+            <div class="link-card" onclick="abrirModalCliente()">
+                <i class="fa-solid fa-calendar-check link-icon"></i>
+                <div class="link-text">Agendar Horário<span>Escolha o melhor dia e hora</span></div>
                 <i class="fa-solid fa-chevron-right link-arrow"></i>
             </div>
 
