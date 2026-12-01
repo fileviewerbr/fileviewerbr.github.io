@@ -75,6 +75,17 @@
         .close-btn { position: absolute; top: 15px; right: 15px; background: none; border: none; color: #888; font-size: 1.5rem; cursor: pointer; transition: color 0.3s; z-index: 10; }
         .close-btn:hover { color: var(--accent-red); }
         .modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 20px; text-align: center; color: #fff; }
+
+        /* Opções de contato do modal Fale Conosco */
+        .contact-options { display: flex; flex-direction: column; gap: 14px; }
+        .contact-option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 82px; padding: 12px 14px; border: 1px solid rgba(37, 211, 102, 0.6); border-radius: 12px; background: linear-gradient(135deg, rgba(20, 30, 20, 0.95) 0%, rgba(10, 25, 10, 0.95) 100%); color: #fff; text-decoration: none; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+        .contact-option:hover { transform: translateY(-3px); border-color: #25D366; box-shadow: 0 8px 22px rgba(37, 211, 102, 0.2); }
+        .contact-option .contact-whatsapp-icon { flex: 0 0 36px; color: #25D366; font-size: 1.8rem; text-align: center; }
+        .contact-option .contact-option-text { flex: 1; min-width: 0; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.3px; }
+        .contact-option .contact-option-text span { display: block; margin-top: 4px; color: #aaa; font-size: 0.72rem; font-weight: 400; }
+        .contact-option img { flex: 0 0 58px; width: 58px; height: 58px; object-fit: cover; border-radius: 50%; border: 2px solid #25D366; box-shadow: 0 0 12px rgba(37, 211, 102, 0.25); }
+        .contact-option .contact-option-arrow { color: #25D366; font-size: 0.95rem; margin-left: 2px; }
+        .contact-modal-description { color: #aaa; text-align: center; font-size: 0.8rem; line-height: 1.5; margin: -8px 0 20px; }
         
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; font-size: 0.8rem; color: #aaa; margin-bottom: 5px; }
@@ -161,11 +172,11 @@
 
         <div class="links-container">
             <!-- 1. WHATSAPP -->
-            <a href="https://wa.me/554187531001?text=ola%2C%20%C3%A9%20da%20vks%3F" target="_blank" class="link-card whatsapp-card">
+            <div class="link-card whatsapp-card" role="button" tabindex="0" onclick="abrirModal('modalFaleConosco')" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); abrirModal('modalFaleConosco'); }">
                 <i class="fa-brands fa-whatsapp link-icon"></i>
                 <div class="link-text">Fale Conosco<span>Orçamentos e Agendamentos</span></div>
                 <i class="fa-solid fa-chevron-right link-arrow"></i>
-            </a>
+            </div>
 
             <!-- 2. ORÇAMENTO -->
             <div class="link-card" onclick="abrirModal('modalOrcamento')" style="border-color: var(--accent-red);">
@@ -199,6 +210,29 @@
 
         <div class="footer">
             &copy; <span id="year"></span> VKS Concept. | <a onclick="abrirModal('modalLogin')">Acesso Restrito</a>
+        </div>
+    </div>
+
+    <!-- MODAL FALE CONOSCO -->
+    <div class="modal-overlay" id="modalFaleConosco" onclick="if(event.target === this) fecharModal('modalFaleConosco')">
+        <div class="modal-content" style="max-width: 420px;">
+            <button class="close-btn" type="button" onclick="fecharModal('modalFaleConosco')" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="modal-title">Fale Conosco</h2>
+            <p class="contact-modal-description">Escolha com quem deseja falar pelo WhatsApp.</p>
+            <div class="contact-options">
+                <a class="contact-option" href="https://wa.me/554187531001?text=ola%2C%20%C3%A9%20da%20vks%3F" target="_blank" rel="noopener noreferrer" onclick="fecharModal('modalFaleConosco')">
+                    <i class="fa-brands fa-whatsapp contact-whatsapp-icon"></i>
+                    <div class="contact-option-text">Chamar Cleber<span>Falar sobre orçamentos e agendamentos</span></div>
+                    <img src="cleber.jpeg" alt="Foto de Cleber">
+                    <i class="fa-solid fa-chevron-right contact-option-arrow"></i>
+                </a>
+                <a class="contact-option" href="https://wa.me/5541998758718" target="_blank" rel="noopener noreferrer" onclick="fecharModal('modalFaleConosco')">
+                    <i class="fa-brands fa-whatsapp contact-whatsapp-icon"></i>
+                    <div class="contact-option-text">Chamar Cristiano<span>Falar sobre orçamentos e agendamentos</span></div>
+                    <img src="cristiano.png" alt="Foto de Cristiano">
+                    <i class="fa-solid fa-chevron-right contact-option-arrow"></i>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -458,6 +492,11 @@
         async function patchOrcamento(id, dados) { await fetch(`${FIREBASE_URL}/orcamentos/${id}.json`, { method: 'PATCH', body: JSON.stringify(dados) }); }
         function abrirModal(id) { document.getElementById(id).classList.add('active'); }
         function fecharModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        // Permite fechar o modal de contato pela tecla ESC.
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') fecharModal('modalFaleConosco');
+        });
 
         async function abrirModalCliente() { await getDados(); renderizarCalendario('cliente'); abrirModal('modalAgendamento'); }
 
