@@ -44,19 +44,32 @@
         #capa {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100vh;
-            background-image: url('capa.jpeg');
+            height: 100dvh;
+            background-color: #000;
+            background-image: url('fundo.jpeg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             z-index: 9999;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
+            justify-content: center;
             align-items: center;
-            padding-bottom: 60px;
+            padding: 40px 20px;
             transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
             cursor: pointer;
             overflow: hidden;
+            user-select: none;
+        }
+
+        /* Vinheta escura nas bordas, como na arte original */
+        #capa::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.55) 70%, rgba(0,0,0,0.85) 100%);
+            pointer-events: none;
         }
 
         #capa.escondida {
@@ -65,40 +78,106 @@
             pointer-events: none;
         }
 
-        /* Indicador de arraste na capa */
+        .capa-conteudo {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Logo da capa */
+        .capa-logo {
+            width: 82%;
+            max-width: 400px;
+            height: auto;
+            margin-top: 6vh;
+            filter: drop-shadow(0 6px 18px rgba(0,0,0,0.9)) drop-shadow(0 0 30px rgba(217,0,0,0.18));
+            animation: capaEntrada 1.2s ease-out both;
+        }
+
+        /* Linha com o botão circular no meio */
+        .capa-divisor {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            margin-top: clamp(60px, 14vh, 140px);
+            animation: capaEntrada 1.2s 0.3s ease-out both;
+        }
+        .capa-divisor .linha {
+            flex: 1;
+            height: 1px;
+        }
+        .capa-divisor .linha.esq { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55)); }
+        .capa-divisor .linha.dir { background: linear-gradient(90deg, rgba(255,255,255,0.55), transparent); }
+        .capa-circulo {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            margin: 0 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 35%, #1c1c1c 0%, #050505 75%);
+            border: 1px solid rgba(255,255,255,0.35);
+            box-shadow: 0 0 0 4px rgba(0,0,0,0.6), 0 0 18px rgba(255,255,255,0.12), inset 0 1px 6px rgba(255,255,255,0.08);
+        }
+        .capa-circulo i {
+            font-size: 1.6rem;
+            color: #fff;
+            animation: pularSeta 1.6s ease-in-out infinite;
+        }
+
+        /* Texto e mãozinha */
         .capa-indicador {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 22px;
+            margin-top: clamp(28px, 5vh, 50px);
             color: #fff;
-            animation: flutuarCapa 2s ease-in-out infinite;
             text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            animation: capaEntrada 1.2s 0.5s ease-out both;
         }
-
         .capa-indicador span {
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.75rem;
-            letter-spacing: 4px;
-            font-weight: 600;
+            font-size: clamp(0.72rem, 3.4vw, 0.95rem);
+            letter-spacing: clamp(3px, 1.2vw, 5px);
+            font-weight: 500;
             text-transform: uppercase;
-            color: #e0e0e0;
+            color: #f0f0f0;
+            text-align: center;
         }
-
-        .capa-indicador .seta {
-            font-size: 1.8rem;
-            color: #d90000;
-            animation: pularSeta 1.5s ease-in-out infinite;
+        .capa-mao {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 4px;
+            font-size: 2.6rem;
+            color: #fff;
         }
+        .capa-mao .fa-hand-pointer { animation: maoDeslizar 1.8s ease-in-out infinite; }
+        .capa-mao .fa-arrow-down-long { font-size: 1.3rem; margin-top: 14px; opacity: 0.85; }
 
-        @keyframes flutuarCapa {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+        @keyframes capaEntrada {
+            from { opacity: 0; transform: translateY(15px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes pularSeta {
-            0%, 100% { transform: translateY(0); opacity: 1; }
-            50% { transform: translateY(10px); opacity: 0.5; }
+            0%, 100% { transform: translateY(-2px); opacity: 1; }
+            50% { transform: translateY(5px); opacity: 0.6; }
+        }
+        @keyframes maoDeslizar {
+            0%, 100% { transform: translateY(-4px); }
+            50% { transform: translateY(8px); }
+        }
+
+        @media (max-height: 640px) {
+            .capa-logo { margin-top: 0; max-width: 320px; }
+            .capa-circulo { width: 60px; height: 60px; }
+            .capa-mao { font-size: 2.1rem; }
         }
 
         .container { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; z-index: 1; animation: fadeIn 1s ease-in-out; }
@@ -250,9 +329,22 @@
 
     <!-- CAPA (SOBREPÕE TUDO ATÉ SER ARRASTADA) -->
     <div id="capa" onclick="esconderCapa()">
-        <div class="capa-indicador">
-            <span>Deslize para descobrir</span>
-            <i class="fa-solid fa-chevron-down seta"></i>
+        <div class="capa-conteudo">
+            <img src="logo.png" alt="VKS Concept PDR Premium" class="capa-logo">
+
+            <div class="capa-divisor">
+                <span class="linha esq"></span>
+                <div class="capa-circulo"><i class="fa-solid fa-chevron-down"></i></div>
+                <span class="linha dir"></span>
+            </div>
+
+            <div class="capa-indicador">
+                <span>Deslize para descobrir</span>
+                <div class="capa-mao">
+                    <i class="fa-regular fa-hand-pointer"></i>
+                    <i class="fa-solid fa-arrow-down-long"></i>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -286,6 +378,13 @@
                 <div class="link-text">Agendar Horário<span>Escolha o melhor dia e hora</span></div>
                 <i class="fa-solid fa-chevron-right link-arrow"></i>
             </div>
+
+            <!-- 4. OUTROS SERVIÇOS -->
+            <a class="link-card" href="https://wa.me/554187531001?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20sobre%20os%20outros%20servi%C3%A7os%20da%20VKS." target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-screwdriver-wrench link-icon"></i>
+                <div class="link-text">Outros Serviços<span>Conheça tudo o que fazemos</span></div>
+                <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </a>
 
             <!-- 4. VÍDEO E DESCRIÇÃO (ADMIN CONTROL) -->
             <div id="video-container-principal" class="video-container" style="display: none;">
